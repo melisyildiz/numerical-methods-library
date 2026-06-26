@@ -56,8 +56,8 @@ def plot_derivative(f, x0, derivative_value):
     y_tangent = [derivative_value * (val - x0) + y0 for val in x]
     
    
-    plt.plot(x, y_tangent, '--', color="red", label=f"Teğet (Eğim: {derivative_value:.4f})")
-    plt.scatter([x0], [y0], color="black", s=50, zorder=5, label=f"Nokta: ({x0}, {y0:.2f})")
+    plt.plot(x, y_tangent, '--', color="red", label=f"Tangent (Slope: {derivative_value:.4f})")
+    plt.scatter([x0], [y0], color="black", s=50, zorder=5, label=f"Point: ({x0}, {y0:.2f})")
     
     plt.title("Numerical Derivation")
     plt.xlabel("x")
@@ -93,16 +93,16 @@ def plot_ode(t_values, y_euler, y_rk4, exact_func=None):
 def plot_least_squares(x_points, y_points, m, c):
     """Veri noktalarını ve hesaplanan en uygun doğruyu çizer."""
     plt.figure(figsize=(8, 5))
-    plt.scatter(x_points, y_points, color='red', label='Veri Noktaları', zorder=5)
+    plt.scatter(x_points, y_points, color='red', label='Data Points', zorder=5)
     
     # Doğruyu çizmek için x aralığı belirle
     x_line = np.linspace(min(x_points)-1, max(x_points)+1, 100)
     y_line = m * x_line + c
-    plt.plot(x_line, y_line, color='blue', label=f'Eğri: y = {m:.4f}x + {c:.4f}')
+    plt.plot(x_line, y_line, color='blue', label=f'Slope: y = {m:.4f}x + {c:.4f}')
     
-    plt.title("En Küçük Kareler ile Doğrusal Eğri Uydurma")
-    plt.xlabel("x Değerleri")
-    plt.ylabel("y Değerleri")
+    plt.title("Linear Curve Fitting Using the Least Squares Method")
+    plt.xlabel("x Values")
+    plt.ylabel("y Values")
     plt.legend()
     plt.grid(True)
     plt.show()
