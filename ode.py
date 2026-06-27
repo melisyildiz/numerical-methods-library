@@ -1,17 +1,5 @@
 def euler_method(f, y0, t0, t_end, h):
-    """
-    Euler metodu ile diferansiyel denklem çözümü.
-    
-    Parametreler:
-    f     : Türev fonksiyonu (dy/dt = f(t, y))
-    y0    : y'nin başlangıç değeri (Initial condition)
-    t0    : Başlangıç zamanı
-    t_end : Bitiş zamanı
-    h     : Adım büyüklüğü (Step size)
-    
-    Dönüş:
-    t_values, y_values (Zaman ve hesaplanan y değerlerini içeren listeler)
-    """
+
     t_values = [t0]
     y_values = [y0]
     
@@ -20,7 +8,7 @@ def euler_method(f, y0, t0, t_end, h):
     
    
     while t_current < t_end:
-        # Euler Formülü: y_{n+1} = y_n + h * f(t_n, y_n)
+        # Euler Formula: y_{n+1} = y_n + h * f(t_n, y_n)
         y_next = y_current + h * f(t_current, y_current)
         t_next = t_current + h
         
@@ -34,19 +22,7 @@ def euler_method(f, y0, t0, t_end, h):
         
     return t_values, y_values
 def rk4_method(f, y0, t0, t_end, h):
-    """
-    4. Mertebeden Runge-Kutta (RK4) metodu ile diferansiyel denklem çözümü.
-    
-    Parametreler:
-    f     : Türev fonksiyonu (dy/dt = f(t, y))
-    y0    : y'nin başlangıç değeri (Initial condition)
-    t0    : Başlangıç zamanı
-    t_end : Bitiş zamanı
-    h     : Adım büyüklüğü (Step size)
-    
-    Dönüş:
-    t_values, y_values (Zaman ve hesaplanan y değerlerini içeren listeler)
-    """
+
     t_values = [t0]
     y_values = [y0]
     

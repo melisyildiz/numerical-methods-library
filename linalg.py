@@ -1,7 +1,5 @@
 def gauss_elimination(A, b):
-    """
-    Gauss Eliminasyonu ve Kısmi Pivotlama ile Ax = b sistemini çözer.
-    """
+   
     n = len(b)
     M = [row[:] for row in A]
     y = b[:]
@@ -16,7 +14,7 @@ def gauss_elimination(A, b):
         y[k], y[max_row] = y[max_row], y[k]
         
         if M[k][k] == 0:
-            raise ValueError("Hata: Matris tekil (singular). Sistemin tek bir çözümü yok.")
+            raise ValueError("Error: The matrix is singular. The system does not have a unique solution.")
 
         for i in range(k + 1, n):
             factor = M[i][k] / M[k][k]
@@ -33,9 +31,7 @@ def gauss_elimination(A, b):
 
 
 def lu_decomposition(A):
-    """
-    Bir A matrisini L (Lower) ve U (Upper) matrislerine ayrıştırır (Doolittle Algoritması).
-    """
+   
     n = len(A)
     L = [[0.0] * n for _ in range(n)]
     U = [[0.0] * n for _ in range(n)]
@@ -53,16 +49,14 @@ def lu_decomposition(A):
             else:
                 sum_val = sum(L[k][j] * U[j][i] for j in range(i))
                 if U[i][i] == 0:
-                    raise ValueError("Hata: U matrisinin köşegeninde sıfır bulundu, ayrışım yapılamaz.")
+                    raise ValueError("Error: A zero was found on the diagonal of the U matrix. LU decomposition cannot be performed.")
                 L[k][i] = (A[k][i] - sum_val) / U[i][i]
 
     return L, U
 
 
 def matrix_inverse(A):
-    """
-    Gauss Eliminasyonu kullanarak kare bir matrisin tersini bulur.
-    """
+ 
     n = len(A)
    
     I = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
@@ -75,7 +69,7 @@ def matrix_inverse(A):
             col_solution = gauss_elimination(A, col_I)
             inverse_cols.append(col_solution)
         except ValueError:
-            raise ValueError("Hata: Matrisin tersi alınamaz (determinant sıfır).")
+            raise ValueError("Error: The matrix is not invertible (its determinant is zero).")
 
   
     inv_A = [[inverse_cols[j][i] for j in range(n)] for i in range(n)]

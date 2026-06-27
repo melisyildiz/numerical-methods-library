@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 def plot_root(f, root, x_start, x_end):
-    """Fonksiyonu çizer ve bulunan kökü kırmızı bir nokta ile işaretler."""
+  
     x = np.linspace(x_start, x_end, 400)
     y = [f(val) for val in x]
     
@@ -22,7 +22,7 @@ def plot_root(f, root, x_start, x_end):
     plt.show()
 
 def plot_integral(f, a, b, n):
-    """Fonksiyonu çizer ve hesaplanan integral alanını taralı olarak gösterir."""
+   
     margin = (b - a) * 0.2
     x = np.linspace(a - margin, b + margin, 400)
     y = [f(val) for val in x]
@@ -44,7 +44,7 @@ def plot_integral(f, a, b, n):
     plt.show()
 
 def plot_derivative(f, x0, derivative_value):
-    """Fonksiyonu çizer ve x0 noktasındaki teğet doğrusunu ekler."""
+  
     x = np.linspace(x0 - 3, x0 + 3, 400)
     y = [f(val) for val in x]
     
@@ -68,7 +68,7 @@ def plot_derivative(f, x0, derivative_value):
     plt.show()
 
 def plot_ode(t_values, y_euler, y_rk4, exact_func=None):
-    """Euler ve RK4 yöntemlerini, varsa analitik çözümle karşılaştırmalı olarak çizer."""
+   
     plt.figure(figsize=(8, 5))
     
     # Euler ve RK4 çizimleri
@@ -91,7 +91,7 @@ def plot_ode(t_values, y_euler, y_rk4, exact_func=None):
     plt.show()
 
 def plot_least_squares(x_points, y_points, m, c):
-    """Veri noktalarını ve hesaplanan en uygun doğruyu çizer."""
+  
     plt.figure(figsize=(8, 5))
     plt.scatter(x_points, y_points, color='red', label='Data Points', zorder=5)
     
