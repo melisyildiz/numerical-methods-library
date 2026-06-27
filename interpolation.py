@@ -1,16 +1,8 @@
 def lagrange_interpolation(x_points, y_points, x_val):
-    """
-    Verilen (x, y) veri noktaları için Lagrange interpolasyonu kullanarak
-    belirli bir x_val noktasındaki y değerini tahmin eder.
-    
-    Parametreler:
-    x_points : x veri noktaları listesi
-    y_points : y veri noktaları listesi
-    x_val    : Tahmin edilmek istenen x noktası
-    """
+   
     n = len(x_points)
     if n != len(y_points):
-        raise ValueError("Hata: x ve y listelerinin boyutları eşit olmalıdır.")
+        raise ValueError("Error: The x and y lists must have the same length.")
         
     result = 0.0
 
@@ -20,7 +12,7 @@ def lagrange_interpolation(x_points, y_points, x_val):
             if i != j:
   
                 if x_points[i] == x_points[j]:
-                    raise ValueError("Hata: x noktaları birbirinden farklı olmalıdır.")
+                    raise ValueError("Error: The x values must be distinct.")
                 term = term * (x_val - x_points[j]) / (x_points[i] - x_points[j])
         result += term
 
@@ -28,13 +20,10 @@ def lagrange_interpolation(x_points, y_points, x_val):
 
 
 def least_squares_linear(x_points, y_points):
-    """
-    En Küçük Kareler (Least Squares) yöntemi ile verilere en uygun 
-    doğrunun (y = mx + c) katsayılarını (eğim 'm' ve kesişim 'c') bulur.
-    """
+   
     n = len(x_points)
     if n != len(y_points):
-        raise ValueError("Hata: x ve y listelerinin boyutları eşit olmalıdır.")
+        raise ValueError("Error: The x and y lists must have the same length.")
         
     sum_x = sum(x_points)
     sum_y = sum(y_points)
@@ -43,7 +32,7 @@ def least_squares_linear(x_points, y_points):
 
     m_denominator = n * sum_x2 - sum_x**2
     if m_denominator == 0:
-        raise ValueError("Hata: Tüm x değerleri aynı olamaz, doğru çizilemiyor.")
+        raise ValueError("Error: All x values cannot be the same. The line cannot be fitted..")
 
     # Formüller: m = (n*Σxy - Σx*Σy) / (n*Σx^2 - (Σx)^2), c = (Σy - m*Σx) / n
     m = (n * sum_xy - sum_x * sum_y) / m_denominator
